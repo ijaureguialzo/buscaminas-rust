@@ -1,0 +1,9 @@
+[package]
+name = "buscaminas-core"
+description = "Lógica pura del buscaminas: motor con reglas Win10, agnóstico de interfaz"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rand = "0.10.3"

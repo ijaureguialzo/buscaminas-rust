@@ -1,0 +1,19 @@
+[package]
+name = "buscaminas-gui"
+description = "Interfaz gráfica del buscaminas con la piel de 1995 (egui)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "buscaminas"
+path = "src/main.rs"
+
+[dependencies]
+buscaminas-core = { version = "0.1.0", path = "../core" }
+dirs = "7.0.0"
+eframe = "0.37.0"
+egui = "0.37.0"
+rodio = "0.23.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"

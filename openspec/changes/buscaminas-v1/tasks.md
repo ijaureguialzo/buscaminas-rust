@@ -2,9 +2,9 @@
 
 ## 1. Workspace y esqueleto
 
-- [ ] 1.1 Crear el workspace Cargo `buscaminas` con `crates/core` (lib, sin deps de UI) y `crates/gui` (bin) — verificar: `cargo check --workspace` sin errores
-- [ ] 1.2 Esqueleto de la GUI: ventana eframe mínima que abre, cierra y muestra un rectángulo — verificar: `cargo run -p buscaminas-gui` abre y cierra la ventana sin crashear
-- [ ] 1.3 Lint global: `rustfmt` y `clippy` en todo el workspace con cero avisos — verificar: `cargo fmt --check && cargo clippy --workspace --all-targets` limpio
+- [x] 1.1 Crear el workspace Cargo `buscaminas` con `crates/core` (lib, sin deps de UI) y `crates/gui` (bin) — verificar: `cargo check --workspace` sin errores
+- [x] 1.2 Esqueleto de la GUI: ventana eframe mínima que abre, cierra y muestra un rectángulo — verificar: `cargo run -p buscaminas-gui` abre y cierra la ventana sin crashear
+- [x] 1.3 Lint global: `rustfmt` y `clippy` en todo el workspace con cero avisos — verificar: `cargo fmt --check && cargo clippy --workspace --all-targets` limpio
 
 ## 2. Motor (`buscaminas-core`)
 
