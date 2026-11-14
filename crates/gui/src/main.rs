@@ -79,7 +79,7 @@ impl App {
         let mut menu = ui::Menu::new();
         let game = match demo_mode() {
             Some(m) => game::GameView::demo(Difficulty::Beginner, m.as_str()),
-            None => game::GameView::new(Difficulty::Beginner),
+            None => game::GameView::new(start_difficulty()),
         };
         let audio = audio::Audio::new();
         menu.set_muted(audio.muted());
@@ -157,6 +157,21 @@ fn demo_mode() -> Option<String> {
     args.windows(2)
         .find(|w| w[0] == "--demo")
         .map(|w| w[1].clone())
+}
+
+/// Dificultad inicial opcional (`--difficulty novato|intermedio|experto`),
+/// para pruebas automatizadas; por defecto es Novato.
+fn start_difficulty() -> Difficulty {
+    let args: Vec<String> = std::env::args().collect();
+    args.windows(2)
+        .find(|w| w[0] == "--difficulty")
+        .and_then(|w| match w[1].as_str() {
+            "novato" => Some(Difficulty::Beginner),
+            "intermedio" => Some(Difficulty::Intermediate),
+            "experto" => Some(Difficulty::Expert),
+            _ => None,
+        })
+        .unwrap_or(Difficulty::Beginner)
 }
 
 fn main() -> eframe::Result {
