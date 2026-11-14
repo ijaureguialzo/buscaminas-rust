@@ -8,17 +8,17 @@
 
 ## 2. Motor (`buscaminas-core`)
 
-- [ ] 2.1 Modelo de tablero y máquina de estados (espera/jugando/derrota/victoria) con `new_game(dificultad, seed)` — verificar: tests de construcción y transiciones de estado
-- [ ] 2.2 Dificultades: las 3 predefinidas (9x9/10, 16x16/40, 16x30/99) y custom con validación `1 <= minas < filas*columnas` — verificar: tests de aceptación y rechazo de parámetros
-- [ ] 2.3 Colocación de minas post-primer-click: excluye celda + 8 vecinas (caso límite `minas >= celdas−8`: solo la celda), RNG sembrado inyectable — verificar: tests de recuento, exclusión, y determinismo (misma semilla → mismo tablero)
-- [ ] 2.4 Apertura con inundación: celda con 0 revela la región conectada + frontera de números — verificar: tests de inundación (región, frontera, celda aislada)
-- [ ] 2.5 Banderas: alternar con el evento Flag, celda bandeadada no abre, no se bandea celda revelada — verificar: tests
-- [ ] 2.6 Chording: click sobre número con `flags == número` revela vecinas sin bandera, puede producir derrota; sin banderas correctas no hace nada — verificar: tests (con/sin banderas, chord que mata)
-- [ ] 2.7 Derrota: estado `derrota`, mina pulsada explotada, todas las minas reveladas, banderas erróneas marcadas, timer se congela — verificar: tests
-- [ ] 2.8 Victoria: todas las no-minas reveladas → minas auto-bandeadas, timer se congela, estado `victoria` — verificar: tests
-- [ ] 2.9 Temporizador: arranca en el primer click, tick por segundo, congelado en victoria/derrota, tope de visualización 999 — verificar: tests
-- [ ] 2.10 Contador de minas: `minas − banderas`, admite negativos — verificar: tests
-- [ ] 2.11 Tests de propiedades con jugador aleatorio: partidas completas aleatorias nunca dejan el motor en estado inconsistente (invariantes: minas colocadas, recuentos, fin alcanzable) — verificar: `cargo test -p buscaminas-core` verde
+- [x] 2.1 Modelo de tablero y máquina de estados (espera/jugando/derrota/victoria) con `new_game(dificultad, seed)` — verificar: tests de construcción y transiciones de estado
+- [x] 2.2 Dificultades: las 3 predefinidas (9x9/10, 16x16/40, 16x30/99) y custom con validación `1 <= minas < filas*columnas` — verificar: tests de aceptación y rechazo de parámetros
+- [x] 2.3 Colocación de minas post-primer-click: excluye celda + 8 vecinas (caso límite `minas >= celdas−8`: solo la celda), RNG sembrado inyectable — verificar: tests de recuento, exclusión, y determinismo (misma semilla → mismo tablero)
+- [x] 2.4 Apertura con inundación: celda con 0 revela la región conectada + frontera de números — verificar: tests de inundación (región, frontera, celda aislada)
+- [x] 2.5 Banderas: alternar con el evento Flag, celda bandeadada no abre, no se bandea celda revelada — verificar: tests
+- [x] 2.6 Chording: click sobre número con `flags == número` revela vecinas sin bandera, puede producir derrota; sin banderas correctas no hace nada — verificar: tests (con/sin banderas, chord que mata)
+- [x] 2.7 Derrota: estado `derrota`, mina pulsada explotada, todas las minas reveladas, banderas erróneas marcadas, timer se congela — verificar: tests
+- [x] 2.8 Victoria: todas las no-minas reveladas → minas auto-bandeadas, timer se congela, estado `victoria` — verificar: tests
+- [x] 2.9 Temporizador: arranca en el primer click, tick por segundo, congelado en victoria/derrota, tope de visualización 999 — verificar: tests
+- [x] 2.10 Contador de minas: `minas − banderas`, admite negativos — verificar: tests
+- [x] 2.11 Tests de propiedades con jugador aleatorio: partidas completas aleatorias nunca dejan el motor en estado inconsistente (invariantes: minas colocadas, recuentos, fin alcanzable) — verificar: `cargo test -p buscaminas-core` verde
 
 ## 3. Piel 95 (`buscaminas-gui`, spec `classic-ui`)
 
