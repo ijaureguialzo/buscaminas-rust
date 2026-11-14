@@ -103,5 +103,8 @@ No aplica (greenfield): sin datos ni releases previas. La CI se activa con el pr
 
 ## Open Questions
 
-- **Origen de la fuente 7x8**: extraerla del binario original de Minesweeper o usar una pixel-font permissiva equivalente. Se resuelve en el spike de `classic-ui`; no cambia specs ni tareas.
-- **Proveniencia de los samples de sonido**: sintetizarlos (8-bit) o tomar un set CC0. Decisión durante el trabajo de `sound`; no cambia specs.
+(Resueltas durante la implementación)
+
+- **Fuente 7x8**: se usa `PressStart2P-Regular.ttf` (SIL OFL, de google/fonts), embebida en `crates/gui/assets/fonts/` con su `OFL.txt`. Pixel-font permissiva equivalente a la original; cubre el castellano (á é í ó ú ñ ¡ ¿).
+- **Samples de sonido**: sintetizados 8-bit (onda cuadrada + ruido, 22 kHz) con un script Python determinista; los cuatro WAV (`click`, `flag`, `boom`, `fanfare`) se versionan en `crates/gui/assets/sounds/`. Sin dependencias externas ni temas de licencia.
+- **API egui 0.37**: `Pos2`/`Vec2` son tipos distintos; `Painter::rect_filled` toma 3 args; los menús y diálogos se pintan en `Order::Foreground` porque el `CentralPanel` reordena las formas de su capa.

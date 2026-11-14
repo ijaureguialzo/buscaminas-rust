@@ -22,16 +22,16 @@
 
 ## 3. Piel 95 (`buscaminas-gui`, spec `classic-ui`)
 
-- [ ] 3.1 Spike de fuente: obtener la fuente pixel 7x8 (extraer la original o pixel-font permissiva equivalente, verificando licencia), embebida y cargada en egui — verificar: la ventana renderiza dígitos en la fuente pixel
-- [ ] 3.2 Módulo painter de la skin 95: paleta clásica como constantes y biseles 3D salientes/hundidos — verificar: un tablero de prueba se dibuja con biseles correctos (revisión visual)
-- [ ] 3.3 Render de celdas 16 px: oculta (bisel saliente), revelada 0-8 (bisel hundido + 8 colores), bandera, mina, mina explotada (fondo rojo), mina con X — verificar: revisión visual contra la paleta del spec
-- [ ] 3.4 Cabecera: LED rojo de 3 dígitos (contador y timer) + smiley con sus 4 estados — verificar: revisión visual de los 4 estados y de los valores 040/000 iniciales
-- [ ] 3.5 Entrada de ratón: click izq abre/chorda, click der bandea, click en smiley = nueva partida, estado "pulsado" de la carita — verificar: comprobación manual de cada acción
-- [ ] 3.6 Menú en ventana en castellano (Juego: Nueva, Iniciado, Intermedio, Experto, Custom, Salir; Ayuda: Cómo jugar, Acerca de) — verificar: comprobación manual de cada entrada
-- [ ] 3.7 Escalado HiDPI entero (1x/2x/3x, mayor entero que cabe) — verificar: en pantalla Retina la UI se ve a 2x con píxeles nítidos, sin suavizado
-- [ ] 3.8 Atajo "N" = nueva partida en la dificultad actual, desde cualquier estado — verificar: comprobación manual
-- [ ] 3.9 Diálogo de dificultad custom con validación y arranque de partida — verificar: comprobación manual (válido arranca, inválido muestra error)
-- [ ] 3.10 Visuales de fin de partida: fondo rojo en la mina pulsada, auto-bandeado en victoria, carita *cool* — verificar: comprobación manual de victoria y derrota
+- [x] 3.1 Spike de fuente: obtener la fuente pixel 7x8 (extraer la original o pixel-font permissiva equivalente, verificando licencia), embebida y cargada en egui — verificar: la ventana renderiza dígitos en la fuente pixel
+- [x] 3.2 Módulo painter de la skin 95: paleta clásica como constantes y biseles 3D salientes/hundidos — verificar: un tablero de prueba se dibuja con biseles correctos (revisión visual)
+- [x] 3.3 Render de celdas 16 px: oculta (bisel saliente), revelada 0-8 (bisel hundido + 8 colores), bandera, mina, mina explotada (fondo rojo), mina con X — verificar: revisión visual contra la paleta del spec
+- [x] 3.4 Cabecera: LED rojo de 3 dígitos (contador y timer) + smiley con sus 4 estados — verificar: revisión visual de los 4 estados y de los valores 040/000 iniciales
+- [x] 3.5 Entrada de ratón: click izq abre/chorda, click der bandea, click en smiley = nueva partida, estado "pulsado" de la carita — verificar: comprobación manual de cada acción
+- [x] 3.6 Menú en ventana en castellano (Juego: Nueva, Iniciado, Intermedio, Experto, Custom, Salir; Ayuda: Cómo jugar, Acerca de) — verificar: comprobación manual de cada entrada
+- [x] 3.7 Escalado HiDPI entero (1x/2x/3x, mayor entero que cabe) — verificar: en pantalla Retina la UI se ve a 2x con píxeles nítidos, sin suavizado
+- [x] 3.8 Atajo "N" = nueva partida en la dificultad actual, desde cualquier estado — verificar: comprobación manual
+- [x] 3.9 Diálogo de dificultad custom con validación y arranque de partida — verificar: comprobación manual (válido arranca, inválido muestra error)
+- [x] 3.10 Visuales de fin de partida: fondo rojo en la mina pulsada, auto-bandeado en victoria, carita *cool* — verificar: comprobación manual de victoria y derrota
 
 ## 4. Sonido (spec `sound`)
 
