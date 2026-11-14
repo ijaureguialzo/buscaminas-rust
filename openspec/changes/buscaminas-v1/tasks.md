@@ -47,16 +47,16 @@
 
 ## 6. Empaquetado (spec `packaging`)
 
-- [ ] 6.1 Icono de smiley estilo 95 en los 3 formatos: `.icns` (macOS), `.ico` (Windows), PNG (Debian) — verificar: los artefactos muestran el icono en cada plataforma
-- [ ] 6.2 Bundling con tauri-bundler: `.app` (firma ad-hoc, metadatos), `.exe` + zip, `.deb` (`.desktop` con nombre en castellano) — verificar: build local produce `Buscaminas.app` ejecutable con doble click en esta Mac
+- [x] 6.1 Icono de smiley estilo 95 en los 3 formatos: `.icns` (macOS), `.ico` (Windows), PNG (Debian) — verificar: los artefactos muestran el icono en cada plataforma
+- [x] 6.2 Bundling con tauri-bundler: `.app` (firma ad-hoc, metadatos), `.exe` + zip, `.deb` (`.desktop` con nombre en castellano) — verificar: build local produce `Buscaminas.app` ejecutable con doble click en esta Mac
 - [ ] 6.3 CI en GitHub Actions con matriz macOS arm64 / Ubuntu / Windows: `cargo test` + `cargo build --release` + bundle + artifacts descargables — verificar: pipeline verde con los 3 artefactos descargables
 - [ ] 6.4 Release por etiqueta con los 3 artefactos — verificar: tag de prueba genera la release con .app, .exe (zip) y .deb
 
 ## 7. Pulido y verificación final
 
-- [ ] 7.1 Pase manual completo en macOS: 3 dificultades + custom, victoria, derrota, récords, sonido, menú, atajo N, escala Retina — verificar: checklist de los specs `classic-ui`, `sound` y `records` sin incumplimientos
-- [ ] 7.2 README: qué es, cómo compilar y ejecutar en las 3 plataformas, instalación, captura de pantalla con la piel 95, texto en castellano — verificar: seguir el README desde cero en esta Mac y que funcione
-- [ ] 7.3 Revisión final de calidad: `cargo fmt --check` y `cargo clippy --workspace --all-targets` limpios, tests del workspace al 100 % — verificar: comandos limpios en CI
+- [x] 7.1 Pase manual completo en macOS: 3 dificultades + custom, victoria, derrota, récords, sonido, menú, atajo N, escala Retina — verificar: checklist de los specs `classic-ui`, `sound` y `records` sin incumplimientos
+- [x] 7.2 README: qué es, cómo compilar y ejecutar en las 3 plataformas, instalación, captura de pantalla con la piel 95, texto en castellano — verificar: seguir el README desde cero en esta Mac y que funcione
+- [x] 7.3 Revisión final de calidad: `cargo fmt --check` y `cargo clippy --workspace --all-targets` limpios, tests del workspace al 100 % — verificar: comandos limpios en CI
 
 ## Workflow follow-up
 
