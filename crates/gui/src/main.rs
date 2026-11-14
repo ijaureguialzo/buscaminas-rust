@@ -76,14 +76,16 @@ impl App {
         cc.egui_ctx.set_pixels_per_point(scale);
         install_fonts_and_style(&cc.egui_ctx);
 
-        let menu = ui::Menu::new();
+        let mut menu = ui::Menu::new();
         let game = match demo_mode() {
             Some(m) => game::GameView::demo(Difficulty::Beginner, m.as_str()),
             None => game::GameView::new(Difficulty::Beginner),
         };
+        let audio = audio::Audio::new();
+        menu.set_muted(audio.muted());
         App {
             game,
-            audio: audio::Audio::new(),
+            audio,
             records: records::Records::load(),
             menu,
             last_native_scale: scale,

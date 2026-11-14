@@ -35,15 +35,15 @@
 
 ## 4. Sonido (spec `sound`)
 
-- [ ] 4.1 Spike de samples: sintetizar (8-bit) o tomar un set CC0 para click, bandera, explosión y fanfarria, embebidos en el binario — verificar: los 4 samples se cargan sin error
-- [ ] 4.2 Reproductor rodio: un toque por evento, sin sonido en acciones sin cambio (celda ya bandeadada, chord inoperante) — verificar: comprobación manual con audio real
-- [ ] 4.3 Fallback sin dispositivo de audio: reproductor no-op, juego completo sin errores — verificar: `cargo run` en un entorno headless (sin audio) sin crashear
-- [ ] 4.4 Opción de silencio en la interfaz, persistida entre sesiones — verificar: silenciar, cerrar, reabrir → sigue silenciado
+- [x] 4.1 Spike de samples: sintetizar (8-bit) o tomar un set CC0 para click, bandera, explosión y fanfarria, embebidos en el binario — verificar: los 4 samples se cargan sin error
+- [x] 4.2 Reproductor rodio: un toque por evento, sin sonido en acciones sin cambio (celda ya bandeadada, chord inoperante) — verificar: comprobación manual con audio real
+- [x] 4.3 Fallback sin dispositivo de audio: reproductor no-op, juego completo sin errores — verificar: `cargo run` en un entorno headless (sin audio) sin crashear
+- [x] 4.4 Opción de silencio en la interfaz, persistida entre sesiones — verificar: silenciar, cerrar, reabrir → sigue silenciado
 
 ## 5. Récords (spec `records`)
 
-- [ ] 5.1 Almacén `<config_dir>/buscaminas-rust/records.json` (clave por dificultad o custom, mejor tiempo + fecha) con lectura/escritura — verificar: tests de escritura/lectura y de archivo corrupto → récords vacíos sin crashear
-- [ ] 5.2 Registro al ganar + diálogo "nuevo récord" con el tiempo, solo si mejora/crea el récord — verificar: comprobación manual (primera victoria, victoria mejor, victoria peor)
+- [x] 5.1 Almacén `<config_dir>/buscaminas-rust/records.json` (clave por dificultad o custom, mejor tiempo + fecha) con lectura/escritura — verificar: tests de escritura/lectura y de archivo corrupto → récords vacíos sin crashear
+- [x] 5.2 Registro al ganar + diálogo "nuevo récord" con el tiempo, solo si mejora/crea el récord — verificar: comprobación manual (primera victoria, victoria mejor, victoria peor)
 
 ## 6. Empaquetado (spec `packaging`)
 
