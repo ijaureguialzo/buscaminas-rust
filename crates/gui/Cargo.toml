@@ -9,6 +9,9 @@ license.workspace = true
 name = "buscaminas"
 path = "src/main.rs"
 
+[build-dependencies]
+winres = "0.1"
+
 [dependencies]
 buscaminas-core = { version = "0.1.0", path = "../core" }
 chrono = { version = "0.4.45", default-features = false, features = ["clock"] }

@@ -1,0 +1,14 @@
+[package]
+name = "buscaminas-bundler"
+description = "Empaquetador de Buscaminas (.app / .exe + zip / .deb)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+anyhow = "1"
+env_logger = "0.11"
+log = "0.4"
+tauri-bundler = "2.10.4"
+zip = "2"
