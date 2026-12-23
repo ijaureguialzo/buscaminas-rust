@@ -97,6 +97,7 @@ jobs:
           name: buscaminas-${{ matrix.os }}
           path: |
             target/release/bundle/Buscaminas-*
+            target/release/bundle/deb/Buscaminas_*_amd64.deb
           if-no-files-found: error
 
   # Publica una release con los 3 artefactos ante una etiqueta.
@@ -112,7 +113,7 @@ jobs:
       - name: Aplanar artefactos
         run: |
           mkdir -p release
-          for f in artifacts/*/*; do mv "$f" release/; done
+          find artifacts -type f | while read -r f; do mv "$f" release/; done
           ls -la release/
       - name: Crea la release
         uses: softprops/action-gh-release@v2
