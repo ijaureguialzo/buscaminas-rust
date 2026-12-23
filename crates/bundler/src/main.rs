@@ -15,6 +15,10 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, bail};
+#[cfg(target_os = "linux")]
+use tauri_bundler::bundle::DebianSettings;
+#[cfg(target_os = "macos")]
+use tauri_bundler::bundle::MacOsSettings;
 use tauri_bundler::bundle::{
     AppCategory, BundleBinary, BundleSettings, PackageSettings, PackageType, SettingsBuilder,
     bundle_project,
@@ -54,7 +58,7 @@ fn main() -> Result<()> {
         );
     }
 
-    let mut bundle_settings = BundleSettings {
+    let bundle_settings = BundleSettings {
         identifier: Some("io.github.widemos.buscaminas".into()),
         publisher: Some(args.authors.first().cloned().unwrap_or_default()),
         homepage: args.homepage.clone().or_else(|| Some(HOMEPAGE.into())),
@@ -69,18 +73,19 @@ fn main() -> Result<()> {
              récords locales, sonido 8-bit y menú en castellano."
                 .into(),
         ),
+        #[cfg(target_os = "macos")]
+        macos: MacOsSettings {
+            bundle_version: Some(args.version.clone()),
+            ..Default::default()
+        },
+        #[cfg(target_os = "linux")]
+        deb: DebianSettings {
+            section: Some("games".into()),
+            priority: Some("optional".into()),
+            ..Default::default()
+        },
         ..BundleSettings::default()
     };
-
-    #[cfg(target_os = "macos")]
-    {
-        bundle_settings.macos.bundle_version = Some(args.version.clone());
-    }
-    #[cfg(target_os = "linux")]
-    {
-        bundle_settings.deb.section = Some("games".into());
-        bundle_settings.deb.priority = Some("optional".into());
-    }
 
     let package_types = if cfg!(target_os = "macos") {
         vec![PackageType::MacOsBundle]
