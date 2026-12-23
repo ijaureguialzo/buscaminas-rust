@@ -23,7 +23,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-      - name: Dependencias del sistema (Linux: ALSA para rodio/cpal)
+      - name: "Dependencias del sistema (Linux: ALSA para rodio/cpal)"
         if: matrix.os == 'ubuntu-latest'
         run: |
           sudo apt-get update
@@ -45,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Dependencias del sistema (Linux: ALSA para rodio/cpal)
+      - name: "Dependencias del sistema (Linux: ALSA para rodio/cpal)"
         if: matrix.os == 'ubuntu-latest'
         run: |
           sudo apt-get update
